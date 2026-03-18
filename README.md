@@ -600,3 +600,32 @@ if (result.type) {
 | `decodeLiterals(...vs)` | exact string match | first literal |
 | `decodeConst(v)` | anything (ignored) | the constant |
 | `decodeRecursive(fn, fb)` | recursive structure | provided fallback |
+
+## Publishing
+
+Releases are driven by git tags. Push a semver tag and GitHub Actions will build, test, and publish to npm automatically.
+
+### Setup (one-time)
+
+1. Create an npm access token at https://www.npmjs.com/settings/tokens — choose **Automation** type.
+2. Add it as a repository secret named `NPM_TOKEN` in GitHub: **Settings > Secrets and variables > Actions > New repository secret**.
+
+### Releasing a version
+
+```bash
+# 1. Bump the version in package.json
+npm version 1.0.0 --no-git-tag-version
+
+# 2. Commit the bump
+git add package.json
+git commit -m "v1.0.0"
+
+# 3. Tag and push (triggers the publish workflow)
+git tag v1.0.0
+git push origin main --tags
+```
+
+The publish workflow will:
+1. Validate the tag matches the version in `package.json` (fails if they differ)
+2. Build and run tests
+3. Publish to npm with provenance
