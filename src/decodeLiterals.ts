@@ -8,7 +8,7 @@ export function decodeLiterals<T extends string>(...values: T[]): Decoder<T> {
             if (found !== undefined)
                 return resolve(found);
 
-            return fallback('');
+            return fallback(`value '${obj}' is not one of the expected literals: ${values.join(', ')}`);
         },
         fallback: () => values[0]!,
     }

@@ -8,7 +8,7 @@ export function decodeUnion<T extends any[]>(...decoders: { [K in keyof T]: Deco
                 if (ret.type)
                     return ret
             }
-            return fallback('')
+            return fallback(`value did not match any of the ${decoders.length} union decoders`)
         },
         // take the first decoder as the fallback
         fallback: decoders[0]!.fallback

@@ -27,7 +27,7 @@ export function buildDecoder<T>(fallbackDefault: T): Decoder<T> {
         decode: (obj: any) => {
             if (typeof obj == typeof fallbackDefault)
                 return resolve(obj);
-            return fallback('')
+            return fallback(`expected type '${typeof fallbackDefault}', got '${typeof obj}'`)
         },
         fallback: () => fallbackDefault
     }

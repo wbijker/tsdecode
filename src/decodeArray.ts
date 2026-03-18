@@ -6,13 +6,13 @@ export function decodeArray<T>(decoder: DecodeObject<T> | Decoder<T>): Decoder<T
     return {
         decode(obj: any): DecodeResult<T[]> {
             if (!Array.isArray(obj))
-                return fallback('');
+                return fallback(`expected an array, got '${typeof obj}'`);
 
             const results = [];
             for (const item of obj) {
                 const ret = fn.decode(item);
                 if (!ret.type) {
-                    return fallback('');
+                    return fallback(`failed to decode array item: ${ret.error}`);
                 }
                 results.push(ret.data);
             }

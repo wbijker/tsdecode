@@ -13,7 +13,7 @@ export function decodeUnionGuard<T extends any[]>(...decoders: {
                     return item.decoder.decode(obj);
                 }
             }
-            return fallback('');
+            return fallback(`value did not match any of the ${decoders.length} union guard conditions`);
         },
         fallback: () => {
             return null!;

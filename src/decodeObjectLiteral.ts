@@ -5,7 +5,7 @@ export const decodeObjectLiteral: Decoder<object> = {
         if (typeof obj === 'object' && obj !== null)
             return resolve(obj);
 
-        return fallback('');
+        return fallback(`expected a non-null object, got '${obj === null ? 'null' : typeof obj}'`);
     }, fallback(): object {
         return {};
     }

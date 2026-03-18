@@ -7,13 +7,13 @@ export function decodeDiscriminatedUnion<T extends {
         decode: (obj: any) => {
 
             if (typeof obj != 'object') {
-                return fallback('');
+                return fallback(`expected an object for discriminated union, got '${typeof obj}'`);
             }
 
             const t = obj.type as T['type'];
             const decoder = decoders[t];
             if (!decoder) {
-                return fallback('');
+                return fallback(`no decoder found for discriminator type '${t}', expected one of: ${Object.keys(decoders as any).join(', ')}`);
             }
 
             return decoder.decode(obj);

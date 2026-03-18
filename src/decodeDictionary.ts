@@ -5,7 +5,7 @@ export function decodeDictionary<TKey extends number | string, TValue>(keyDecode
         decode: (obj: any) => {
 
             if (typeof obj != 'object')
-                return fallback('');
+                return fallback(`expected an object, got '${typeof obj}'`);
 
             return resolve(Object.entries(obj).reduce<Record<TKey, TValue>>((acc, [key, value]) => {
                 const k = dataOrFallback(key, keyDecoder)

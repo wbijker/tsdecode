@@ -18,7 +18,7 @@ export const decodeEnum = <T>(enumObj: { [s: string | number]: T | string }): De
                     return resolve(obj as T);
                 }
             }
-            return fallback('');
+            return fallback(`value '${obj}' is not a valid enum member`);
         },
         fallback: () => {
             // take the first number value if exists

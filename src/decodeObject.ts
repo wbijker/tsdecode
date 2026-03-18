@@ -34,7 +34,7 @@ export function decodeObject<T>(def: DecodeObject<T>): Decoder<T> {
             if (o) {
                 return resolve(mapObject(def, (key, decoder) => dataOrFallback(o[key], decoder)));
             }
-            return fallback('');
+            return fallback(`expected an object or JSON string, got '${typeof obj}'`);
         },
         fallback: () => {
             return mapObject(def, (key, value) => value.fallback());

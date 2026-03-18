@@ -9,7 +9,7 @@ export function decodeIntersect<T extends any[]>(...decoders: { [K in keyof T]: 
             for (const item of decoders) {
                 const ret = item.decode(obj)
                 if (!ret.type)
-                    return fallback('');
+                    return fallback(`intersection decoder failed: ${ret.error}`);
 
                 m = {...m, ...ret.data as any}
             }
