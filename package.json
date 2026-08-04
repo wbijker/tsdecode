@@ -1,5 +1,5 @@
 {
-  "name": "itecho.tsdecode",
+  "name": "@itecho/tsdecode",
   "version": "0.1.0",
   "description": "Runtime type-safe decoding for TypeScript. Composable decoders that validate unknown data at runtime.",
   "type": "module",
