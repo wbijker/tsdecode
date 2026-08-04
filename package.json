@@ -29,6 +29,10 @@
     "parse"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wbijker/tsdecode.git"
+  },
   "devDependencies": {
     "typescript": "^5.9.3",
     "vitest": "^2.1.9"
