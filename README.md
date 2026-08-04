@@ -2,6 +2,10 @@
 
 Runtime type-safe decoding for TypeScript. `JSON.parse` returns `any` — tsdecode gives you actual type guarantees at runtime.
 
+```bash
+npm install itecho.tsdecode
+```
+
 ## Why
 
 ```typescript
@@ -33,7 +37,7 @@ type DecodeResult<T> =
 ### Primitive decoders
 
 ```typescript
-import { decodeString, decodeNumber, decodeBoolean, decodeNull, decodeUndefined, decodeDate } from "tsdecode";
+import { decodeString, decodeNumber, decodeBoolean, decodeNull, decodeUndefined, decodeDate } from "itecho.tsdecode";
 
 decodeString.decode("hello");  // { type: true, data: "hello" }
 decodeString.decode(42);       // { type: false, error: "expected type 'string', got 'number'" }
@@ -45,7 +49,7 @@ decodeDate.decode(new Date()); // { type: true, data: Date }
 ### Objects
 
 ```typescript
-import { decodeObject, decodeString, decodeNumber } from "tsdecode";
+import { decodeObject, decodeString, decodeNumber } from "itecho.tsdecode";
 
 type User = { name: string; age: number };
 
@@ -65,7 +69,7 @@ userDecoder.decode('{"name": "Alice", "age": 30}');
 ### Arrays and tuples
 
 ```typescript
-import { decodeArray, decodeTuple, decodeString, decodeNumber } from "tsdecode";
+import { decodeArray, decodeTuple, decodeString, decodeNumber } from "itecho.tsdecode";
 
 const decoder = decodeArray(decodeString);
 decoder.decode(["a", "b"]);  // { type: true, data: ["a", "b"] }
@@ -79,7 +83,7 @@ coord.decode([1, 2, 3]); // { type: false, error: "expected tuple of length 2, g
 ### Optional and nullable
 
 ```typescript
-import { decodeOptional, decodeNullable, decodeString } from "tsdecode";
+import { decodeOptional, decodeNullable, decodeString } from "itecho.tsdecode";
 
 const opt = decodeOptional(decodeString); // Decoder<string | undefined>
 const nul = decodeNullable(decodeString); // Decoder<string | null>
@@ -88,7 +92,7 @@ const nul = decodeNullable(decodeString); // Decoder<string | null>
 ### Unions
 
 ```typescript
-import { decodeUnion, decodeString, decodeNumber } from "tsdecode";
+import { decodeUnion, decodeString, decodeNumber } from "itecho.tsdecode";
 
 const strOrNum = decodeUnion(decodeString, decodeNumber);
 strOrNum.decode("hello"); // { type: true, data: "hello" }
@@ -98,7 +102,7 @@ strOrNum.decode(42);      // { type: true, data: 42 }
 ### Discriminated unions
 
 ```typescript
-import { decodeDiscriminatedUnion, decodeObject, decodeString, decodeNumber, decodeConst } from "tsdecode";
+import { decodeDiscriminatedUnion, decodeObject, decodeString, decodeNumber, decodeConst } from "itecho.tsdecode";
 
 type Shape =
   | { type: "circle"; radius: number }
@@ -113,7 +117,7 @@ const shapeDecoder = decodeDiscriminatedUnion<Shape>({
 ### Enums and literals
 
 ```typescript
-import { decodeEnum, decodeLiterals } from "tsdecode";
+import { decodeEnum, decodeLiterals } from "itecho.tsdecode";
 
 enum Status { Active, Inactive }
 const statusDecoder = decodeEnum<Status>(Status);
@@ -126,7 +130,7 @@ direction.decode("up");    // { type: false, error: "value 'up' is not one of th
 ### Intersections
 
 ```typescript
-import { decodeIntersect, decodeObject, decodeString, decodeNumber } from "tsdecode";
+import { decodeIntersect, decodeObject, decodeString, decodeNumber } from "itecho.tsdecode";
 
 const withName = decodeObject({ name: decodeString });
 const withAge = decodeObject({ age: decodeNumber });
@@ -136,7 +140,7 @@ const person = decodeIntersect(withName, withAge); // Decoder<{ name: string } &
 ### Dictionaries
 
 ```typescript
-import { decodeDictionary, decodeString, decodeNumber } from "tsdecode";
+import { decodeDictionary, decodeString, decodeNumber } from "itecho.tsdecode";
 
 const scores = decodeDictionary(decodeString, decodeNumber);
 scores.decode({ alice: 100, bob: 85 }); // { type: true, data: { alice: 100, bob: 85 } }
@@ -145,7 +149,7 @@ scores.decode({ alice: 100, bob: 85 }); // { type: true, data: { alice: 100, bob
 ### Recursive types
 
 ```typescript
-import { decodeRecursive, decodeObject, decodeString, decodeArray } from "tsdecode";
+import { decodeRecursive, decodeObject, decodeString, decodeArray } from "itecho.tsdecode";
 
 type TreeNode = { label: string; children: TreeNode[] };
 
@@ -160,7 +164,7 @@ const treeDecoder = decodeRecursive<TreeNode>(
 Every decoder provides a `fallback()` method that returns a sensible default value. Use `dataOrFallback` to decode with automatic fallback:
 
 ```typescript
-import { dataOrFallback, decodeString } from "tsdecode";
+import { dataOrFallback, decodeString } from "itecho.tsdecode";
 
 dataOrFallback(42, decodeString); // "" (falls back to empty string)
 dataOrFallback("hi", decodeString); // "hi"
@@ -169,7 +173,7 @@ dataOrFallback("hi", decodeString); // "hi"
 ### Utilities
 
 ```typescript
-import { decodeAny, decodeConst, decodeObjectLiteral } from "tsdecode";
+import { decodeAny, decodeConst, decodeObjectLiteral } from "itecho.tsdecode";
 
 decodeAny.decode(anything);          // always succeeds
 decodeConst("fixed").decode(anything); // always returns "fixed"
@@ -218,7 +222,7 @@ import {
   decodeObject, decodeArray, decodeString, decodeNumber,
   decodeNullable, decodeOptional, decodeLiterals,
   decodeDiscriminatedUnion, decodeConst, Decoder,
-} from "tsdecode";
+} from "itecho.tsdecode";
 
 type OrderStatus = "pending" | "confirmed" | "shipped" | "delivered" | "cancelled";
 
@@ -346,7 +350,7 @@ import {
   decodeObject, decodeArray, decodeString, decodeNumber,
   decodeBoolean, decodeRecursive, decodeLiterals,
   decodeDictionary, decodeIntersect, Decoder,
-} from "tsdecode";
+} from "itecho.tsdecode";
 
 type UserRole = "admin" | "editor" | "viewer";
 
@@ -487,7 +491,7 @@ import {
   decodeObject, decodeArray, decodeString, decodeNumber,
   decodeIntersect, decodeDictionary, decodeTuple,
   decodeDiscriminatedUnion, decodeConst, Decoder,
-} from "tsdecode";
+} from "itecho.tsdecode";
 
 // Shared audit fields mixed into other types via intersection
 type Auditable = {
