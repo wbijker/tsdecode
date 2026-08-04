@@ -6,7 +6,21 @@ tsdecode is a composable runtime type decoder library for TypeScript. It replace
 
 ## Architecture
 
-All source lives in `src/`. There is no build system, package.json, or tsconfig — this is a pure TypeScript source library.
+Source lives in `src/`, tests in `tests/` (vitest), and `tsc` emits to `dist/` (gitignored). Only `dist/` is published — see the `files` field in package.json.
+
+- `npm run build` — `tsc`, emits JS + `.d.ts` to `dist/`
+- `npm test` — `vitest run`
+
+## Releasing
+
+Published to npm as `@itecho/tsdecode`. Pushing a `v*` tag triggers `.github/workflows/publish.yml`, which validates that the tag matches the package.json version, builds, tests, and publishes.
+
+```bash
+npm version patch          # or minor/major
+git push origin main --follow-tags
+```
+
+Authentication is OIDC trusted publishing — there is no `NPM_TOKEN` secret and no stored npm credential. The workflow's `id-token: write` permission and the trusted-publisher config on npmjs.com (repo `wbijker/tsdecode`, workflow file `publish.yml`) are what make `npm publish` work; changing the workflow's *filename* breaks the trust match. Trusted publishing needs npm 11.5.1+, hence the `npm install -g npm@latest` step ahead of Node 22's bundled npm 10.x.
 
 ### Core types (src/decode.ts)
 
