@@ -38,6 +38,7 @@ jobs:
 
       - run: npm run build
       - run: npm test
+      # Authenticates via OIDC trusted publishing (see the id-token permission
+      # above) — no NPM_TOKEN. --provenance is implied but kept explicit so the
+      # publish fails loudly rather than silently dropping attestation.
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
