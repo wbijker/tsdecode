@@ -1,6 +1,6 @@
 {
   "name": "@itecho/tsdecode",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Runtime type-safe decoding for TypeScript. Composable decoders that validate unknown data at runtime.",
   "type": "module",
   "main": "./dist/index.js",
@@ -12,7 +12,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "scripts": {
     "build": "tsc",
