@@ -6,7 +6,7 @@ tsdecode is a composable runtime type decoder library for TypeScript. It replace
 
 ## Architecture
 
-Source lives in `src/`, tests in `tests/` (vitest), and `tsc` emits to `dist/` (gitignored). Only `dist/` is published — see the `files` field in package.json.
+Source lives in `src/`, tests in `tests/` (vitest), and `tsc` emits to `dist/` (gitignored). The published package contains `dist/` and `src/` — see the `files` field in package.json. `src/` ships because `declarationMap`/`sourceMap` emit maps pointing at `../src/*.ts`; without it every map in the package is a dead end and consumers lose go-to-definition. Keep the two in sync — dropping `src` from `files` means also turning those tsconfig options off.
 
 - `npm run build` — `tsc`, emits JS + `.d.ts` to `dist/`
 - `npm test` — `vitest run`
